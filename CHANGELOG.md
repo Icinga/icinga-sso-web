@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Add a login URL for each provider to start the login from the application
+  portal of the identity provider (#24)
 - Show a readable error instead of an internal server error if the OIDC login
   fails (#20)
 - Fix the login if the provider sends the groups as a string instead of an array
