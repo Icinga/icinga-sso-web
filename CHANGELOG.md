@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Add the `logout_at_provider` setting to also end the session at the provider
+  when logging out of Icinga Web (#25)
 - Show a readable error instead of an internal server error if the OIDC login
   fails (#20)
 - Fix the login if the provider sends the groups as a string instead of an array
