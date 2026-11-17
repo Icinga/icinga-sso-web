@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Fix "Invalid or expired state" if the login starts on another host than the
+  one of the redirect URL (#29)
 - Add a login URL for each provider to start the login from the application
   portal of the identity provider (#24)
 - Fix the login if the discovery document of the provider has no
