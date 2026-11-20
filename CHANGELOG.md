@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Show a readable error instead of the raw exception message if the login
+  button cannot fetch the discovery document of the provider (#30)
 - Add a login URL for each provider to start the login from the application
   portal of the identity provider (#24)
 - Fix the login if the discovery document of the provider has no
