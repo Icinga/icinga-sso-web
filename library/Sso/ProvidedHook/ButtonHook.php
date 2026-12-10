@@ -54,12 +54,6 @@ class ButtonHook extends LoginButtonHook
             'discovered' => $openidCfg
         ]);
 
-        $claims = [$config->get('username_claim') => (object) ['essential' => true]];
-
-        if ($config->get('map_groups') === 'y') {
-            $claims[$config->get('groups_claim')] = null;
-        }
-
         $response = Icinga::app()->getResponse();
         $response->setHeader('X-Icinga-Redirect-Http', 'yes');
 
@@ -75,13 +69,29 @@ class ButtonHook extends LoginButtonHook
             $scopes = array_intersect($scopes, $openidCfg->scopes_supported);
         }
 
-        $response->redirectAndExit(Url::fromPath($openidCfg->authorization_endpoint, [
+        $params = [
             'client_id'     => $config->get('client_id'),
             'scope'         => implode(' ', $scopes),
             'redirect_uri'  => $config->get('redirect_url'),
             'response_type' => 'code',
-            'state'         => $state,
-            'claims'        => Json::encode((object) ['id_token' => (object) $claims, 'userinfo' => (object) $claims])
-        ]));
+            'state'         => $state
+        ];
+
+        // The claims parameter is optional and providers must announce support for it (default: false).
+        // Some, e.g. Google, don't announce it, but still parse it and reject the request for parts they don't support.
+        // Not sending it is safe: OidcController falls back to the userinfo endpoint for missing claims.
+        // https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata
+        // https://openid.net/specs/openid-connect-core-1_0.html#ClaimsParameter
+        if (($openidCfg->claims_parameter_supported ?? false) === true) {
+            $claims = [$config->get('username_claim') => (object) ['essential' => true]];
+
+            if ($config->get('map_groups') === 'y') {
+                $claims[$config->get('groups_claim')] = null;
+            }
+
+            $params['claims'] = Json::encode((object) ['id_token' => (object) $claims, 'userinfo' => (object) $claims]);
+        }
+
+        $response->redirectAndExit(Url::fromPath($openidCfg->authorization_endpoint, $params));
     }
 }

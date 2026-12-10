@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Fix the login with providers that don't support the `claims` request
+  parameter, e.g. Google (#39)
 - Show a readable error instead of an internal server error if the OIDC login
   fails (#20)
 - Fix the login if the provider sends the groups as a string instead of an array
