@@ -4,6 +4,8 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Fix the login if the discovery document of the provider has no
+  `scopes_supported` (#38)
 - Fix the login if the provider sends the groups as a string instead of an array (#36)
 - Fix the logout after the first token refresh if the provider doesn't rotate the
   refresh token (#35)
