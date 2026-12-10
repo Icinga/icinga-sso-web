@@ -32,9 +32,7 @@ class Login
      */
     public static function start(ConfigObject $config, object $openidCfg, ?string $redirect): never
     {
-        $state = function_exists('openssl_random_pseudo_bytes')
-            ? bin2hex(openssl_random_pseudo_bytes(16))
-            : sprintf('%x', mt_rand());
+        $state = bin2hex(random_bytes(16));
 
         Session::getSession()->getNamespace('oidc')->set('login', (object) [
             'ctime'      => time(),
