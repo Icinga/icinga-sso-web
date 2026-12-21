@@ -48,6 +48,46 @@ settings. In both cases, the user logs in as `jdoe`.
   This keeps only the captured part before the `@`. Set username\_replace to
   `entra-${1}`, for example, to also add a prefix.
 
+## Login Button
+
+Each provider renders one button on the login page. Every button carries a
+stable CSS class derived from its section id, `sso-provider-<id>`, so buttons
+can be styled individually — the class follows the *provider*, not the
+button's position, and keeps applying when providers are reordered:
+
+```ini
+[gitlab]
+name = "GitLab"
+; ... OIDC settings ...
+background = "#e24329"
+color = "#ffffff"
+icon = "data:image/svg+xml;base64,..."
+```
+
+| Field        | Description                                                       | Example          |
+|--------------|-------------------------------------------------------------------|------------------|
+| background   | CSS color applied to the button                                   | #e24329          |
+| color        | CSS color applied to the button's text                            | #ffffff          |
+| icon         | Icon URL or data URI shown on the button                          | data:image/...  |
+
+All three fields are optional. `background` and `color` accept hex colors,
+`rgb()`/`rgba()`/`hsl()`/`hsla()` color functions and color keywords —
+anything else is rejected with a warning in the application log, so a
+provider section can only ever contribute a color to its own button.
+
+The icon may be any URL or data URI. Note that Icinga Web's strict
+Content-Security-Policy (if enabled) only allows images from the same
+origin or embedded as data URI — prefer data URIs for external logos.
+
+For styling beyond these fields (hover states, fonts, borders, ...),
+target the stable class from any enabled module's `public/css/module.less`:
+
+```css
+.login-buttons button.sso-provider-gitlab:hover {
+    background: #d43e24;
+}
+```
+
 ## HTTP Proxy
 
 Server-side requests to the OpenID Connect provider use Guzzle's proxy environment

@@ -1,0 +1,13 @@
+/* Icons on the SSO login buttons (the providers.ini `icon` key).
+   The ButtonHook renders the icon as <img class="sso-icon"> inside the
+   button; this pins it to the text's size and baseline so any reasonable
+   SVG or PNG logo looks correct out of the box. Override via the
+   provider's stable `sso-provider-<id>` class if needed. */
+
+.login-buttons button .sso-icon {
+    height: 1.15em;
+    width: auto;
+    max-width: 4em;
+    vertical-align: -0.2em;
+    margin-right: 0.4em;
+}

@@ -92,6 +92,35 @@ class ProviderForm extends CompatForm
             'required'    => $this->getPopulatedValue('map_groups', 'y') === 'y'
         ]);
 
+        $appearance = new FieldsetElement('button_appearance');
+        $appearance->setLabel($this->translate('Login Button'));
+        $this->addElement($appearance);
+
+        $appearance->addElement('text', 'icon', [
+            'label'       => $this->translate('Icon'),
+            'description' => $this->translate(
+                'Icon URL or data URI shown on the login button. With a strict Content-Security-Policy,'
+                . ' only data: URIs and same-origin URLs are allowed to load'
+            ),
+            'placeholder' => 'data:image/svg+xml;base64,...'
+        ]);
+
+        $appearance->addElement('text', 'background', [
+            'label'       => $this->translate('Button Background'),
+            'description' => $this->translate(
+                'CSS color applied to the login button, e.g. #e24329 or rgb(226, 67, 41)'
+            ),
+            'placeholder' => '#e24329'
+        ]);
+
+        $appearance->addElement('text', 'color', [
+            'label'       => $this->translate('Button Text Color'),
+            'description' => $this->translate(
+                'CSS color applied to the login button\'s text, e.g. #ffffff'
+            ),
+            'placeholder' => '#ffffff'
+        ]);
+
         $advanced = new FieldsetElement('advanced_settings');
         $advanced->setLabel($this->translate('Advanced Settings'));
         $this->addElement($advanced);
