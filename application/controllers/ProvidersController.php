@@ -67,6 +67,8 @@ class ProvidersController extends CompatController
         // In the config file, advanced settings are stored directly in the section (flat),
         // but the form expects them to be under the advanced_settings fieldset (nested).
         $section['advanced_settings'] = $section;
+        // Same for the login button appearance settings.
+        $section['button_appearance'] = $section;
 
         $this->modalizeForm(
             (new ProviderForm())

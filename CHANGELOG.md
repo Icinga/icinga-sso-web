@@ -4,6 +4,11 @@ All notable changes to this module are documented in this file.
 
 ## [Unreleased]
 
+- Style the login buttons individually: every button carries a stable
+  `sso-provider-<id>` CSS class, and providers gain the optional `icon`,
+  `background` and `color` settings. The colors are applied CSP-safe via a
+  nonce'd style element, so they also work with Icinga Web's strict
+  Content-Security-Policy.
 - Show a readable error instead of an internal server error if the OIDC login
   fails (#20)
 - Fix the login if the provider sends the groups as a string instead of an array
